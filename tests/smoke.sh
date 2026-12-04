@@ -35,7 +35,7 @@ env -u TMUX REPO="$repo" SIDEKICK_PATH="$SIDEKICK_PATH" FAKE_CLAUDE_PID="$claude
 
 log=$tmp/log
 grep -q "^-s block:editor split -b block:editor --focus=false -c $repo --json --label claude --split=right --ratio 40 -- claude$" "$log"
-grep -q '^-s block:editor do com.superlogical.terminal.process block_id=block:runner --json$' "$log"
+grep -q '^-s block:editor do com.superlogical.terminal.process -b block:runner --json$' "$log"
 grep -q '^-s block:editor send -b block:runner hello|$' "$log"
 grep -q '^-s block:editor send-key -b block:runner enter$' "$log"
 grep -q '^-s block:editor capture -b block:runner --format=vt$' "$log"
